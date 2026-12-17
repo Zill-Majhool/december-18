@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أرشيف 18 ديسمبر</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#090A0D',
+                        gold: '#D4AF37',
+                        goldLight: '#F3E5AB',
+                        ivory: '#EAE6DF',
+                        slateMuted: '#8C919B',
+                        warmBrown: '#9C6B3B',
+                        richBrown: '#8B5A2B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================
+           OBSIDIAN & CHAMPAGNE GOLD LUXURY SYSTEM
+           ========================================== */
+        :root {
+            --bg-obsidian: #090A0D;
+            --bg-glass: rgba(18, 20, 26, 0.78);
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dim: rgba(212, 175, 55, 0.22);
+            --ivory: #EAE6DF;
+            --slate: #8C919B;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--ivory);
+            font-family: 'Tajawal', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+        }
+
+        /* Subtle Ambient Obsidian Vignette */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 18%, rgba(212, 175, 55, 0.065) 0%, transparent 48%),
+                radial-gradient(circle at 80% 82%, rgba(243, 229, 171, 0.045) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(18, 20, 26, 0.55) 0%, #090A0D 82%);
+        }
+
+        /* Canvases */
+        #dust-canvas,
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #dust-canvas { z-index: 1; }
+        #confetti-canvas { z-index: 60; }
+
+        /* Charcoal Glass Card with 1px Gold Hairline */
+        .vault-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(212, 175, 55, 0.24);
+            box-shadow:
+                0 32px 80px rgba(0, 0, 0, 0.78),
+                0 1px 0 rgba(243, 229, 171, 0.16) inset;
+            transition: border-color 0.4s ease;
+        }
+        .vault-card:hover {
+            border-color: rgba(212, 175, 55, 0.36);
+        }
+
+        /* Thin Gold Accent Line */
+        .gold-hairline {
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.75) 50%, transparent 100%);
+        }
+
+        /* Primary Gold Button with Subtle Hover Shimmer */
+        .btn-gold {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #B89026 100%);
+            color: #090A0D;
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.3s ease;
+        }
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+        }
+        .btn-gold:hover::after {
+            left: 140%;
+        }
+        .btn-gold:hover {
+            box-shadow: 0 12px 34px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            filter: brightness(1.04);
+        }
+        .btn-gold:active {
+            transform: scale(0.985);
+        }
+
+        /* Secondary Ghost Gold Button */
+        .btn-ghost-gold {
+            background: rgba(18, 20, 26, 0.75);
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            color: #F3E5AB;
+            transition: all 0.25s ease;
+        }
+        .btn-ghost-gold:hover {
+            border-color: rgba(243, 229, 171, 0.72);
+            background: rgba(212, 175, 55, 0.08);
+        }
+        .btn-ghost-gold:active {
+            transform: scale(0.975);
+        }
+
+        /* Screen Transitions */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px) scale(0.99);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .screen.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Slow Emblem Rotation */
+        @keyframes slowRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .crest-ring {
+            animation: slowRotate 28s linear infinite;
+        }
+
+        /* Gentle Shake Error */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px); }
+            40%, 80% { transform: translateX(7px); }
+        }
+        .shake {
+            animation: gentleShake 0.42s ease-in-out both;
+        }
+
+        /* Custom Gold Range Slider (Stage 1) */
+        input[type="range"].freq-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, rgba(140, 145, 155, 0.22), rgba(212, 175, 55, 0.35), rgba(140, 145, 155, 0.22));
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].freq-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #F3E5AB, #D4AF37 65%, #9B781C);
+            border: 2px solid #090A0D;
+            box-shadow: 0 0 16px rgba(212, 175, 55, 0.55);
+            cursor: grab;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+        input[type="range"].freq-slider::-webkit-slider-thumb:active {
+            cursor: grabbing;
+            transform: scale(1.12);
+            box-shadow: 0 0 22px rgba(243, 229, 171, 0.8);
+        }
+        input[type="range"].freq-slider::-moz-range-thumb {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #F3E5AB, #D4AF37 65%, #9B781C);
+            border: 2px solid #090A0D;
+            box-shadow: 0 0 16px rgba(212, 175, 55, 0.55);
+            cursor: grab;
+        }
+
+        /* Memory Matrix Cells (Stage 2) */
+        .matrix-cell {
+            background: rgba(12, 14, 19, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .matrix-cell:hover:not(:disabled) {
+            border-color: rgba(212, 175, 55, 0.52);
+            background: rgba(212, 175, 55, 0.06);
+        }
+        .matrix-cell.lit {
+            background: linear-gradient(145deg, rgba(243, 229, 171, 0.92), rgba(212, 175, 55, 0.88));
+            border-color: #F3E5AB;
+            box-shadow: 0 0 26px rgba(212, 175, 55, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transform: scale(0.97);
+        }
+        .matrix-cell.unlocked {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.36), rgba(243, 229, 171, 0.22));
+            border-color: #D4AF37;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.3);
+        }
+
+        /* 3D Flip Cards (Final Reveal) — Zero Overlap Fix */
+        .flip-card {
+            perspective: 1000px;
+            -webkit-perspective: 1000px;
+            cursor: pointer;
+            height: 158px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+        }
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.15rem;
+            text-align: center;
+            transition: opacity 0.25s ease, z-index 0.25s ease;
+        }
+        .flip-card-front {
+            background: rgba(14, 16, 22, 0.96);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            transform: rotateY(0deg);
+            -webkit-transform: rotateY(0deg);
+            z-index: 2;
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .flip-card:hover .flip-card-front {
+            border-color: rgba(212, 175, 55, 0.55);
+        }
+        .flip-card-back {
+            background: linear-gradient(145deg, rgba(28, 25, 20, 0.98), rgba(14, 16, 22, 0.98));
+            border: 1px solid rgba(212, 175, 55, 0.52);
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+            z-index: 1;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .flip-card.flipped .flip-card-front {
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .flip-card.flipped .flip-card-back {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 2;
+        }
+        /* Warm Brown HA Monogram Badge */
+        .ha-monogram {
+            background: linear-gradient(145deg, #7A4B2A 0%, #5C3A21 55%, #3B2313 100%);
+            border: 1.5px solid #D4AF37;
+            box-shadow: 0 0 24px rgba(122, 75, 42, 0.45), inset 0 1px 0 rgba(243, 229, 171, 0.28);
+        }
+        .ha-letters {
+            color: #F3E5AB;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+        /* Subtle Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #090A0D; }
+        ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.28); border-radius: 999px; }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6">
+
+    <!-- Background Layers -->
+    <div class="ambient-layer"></div>
+    <canvas id="dust-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Sleek Audio Mute / Unmute Toggle -->
+    <button id="audio-toggle" onclick="toggleAudio()" aria-label="تبديل الصوت"
+        class="fixed top-4 left-4 z-50 w-11 h-11 rounded-full bg-obsidian/80 border border-gold/30 text-goldLight hover:border-goldLight hover:bg-gold/10 backdrop-blur-md flex items-center justify-center transition-all shadow-lg active:scale-95">
+        <!-- Sound On SVG -->
+        <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+        </svg>
+        <!-- Sound Off SVG -->
+        <svg id="icon-sound-off" class="w-5 h-5 hidden text-slateMuted" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+        </svg>
+    </button>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-xl mx-auto my-6">
+
+        <!-- 3 Golden Nodes Progress Indicator (Stages 1–3) -->
+        <div id="nodes-header" class="hidden mb-5 px-2">
+            <div class="relative flex items-center justify-between max-w-xs mx-auto">
+                <!-- Connector Track -->
+                <div class="absolute top-1/2 left-4 right-4 h-[1px] bg-gold/20 -translate-y-1/2 z-0"></div>
+                <div id="nodes-fill" class="absolute top-1/2 right-4 h-[1px] bg-gold -translate-y-1/2 z-0 transition-all duration-500" style="width: 0%;"></div>
+
+                <!-- Node 1 -->
+                <div class="relative z-10 flex flex-col items-center">
+                    <div id="node-1" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border transition-all duration-300 bg-obsidian border-gold text-goldLight shadow-[0_0_12px_rgba(212,175,55,0.35)]">
+                        1
+                    </div>
+                </div>
+                <!-- Node 2 -->
+                <div class="relative z-10 flex flex-col items-center">
+                    <div id="node-2" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border transition-all duration-300 bg-obsidian border-gold/25 text-slateMuted">
+                        2
+                    </div>
+                </div>
+                <!-- Node 3 -->
+                <div class="relative z-10 flex flex-col items-center">
+                    <div id="node-3" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border transition-all duration-300 bg-obsidian border-gold/25 text-slateMuted">
+                        3
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Elevated Vault Shell -->
+        <div class="vault-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+            <!-- Top 1px Gold Foil Hairline -->
+            <div class="absolute top-0 left-0 right-0 h-[1px] gold-hairline"></div>
+
+            <!-- ==========================================
+                 ENTRY SCREEN
+                 ========================================== -->
+            <section id="screen-entry" class="screen active text-center py-2">
+                <!-- Minimalist Royal Crest / Circular Emblem -->
+                <div class="relative w-28 h-28 mx-auto mb-6 flex items-center justify-center">
+                    <svg class="crest-ring absolute inset-0 w-full h-full text-gold/45" viewBox="0 0 120 120" fill="none">
+                        <circle cx="60" cy="60" r="56" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 7" />
+                        <circle cx="60" cy="60" r="47" stroke="rgba(243,229,171,0.22)" stroke-width="0.7" />
+                        <path d="M60 2 L62.5 8 L60 11 L57.5 8 Z" fill="#D4AF37" />
+                        <path d="M60 118 L62.5 112 L60 109 L57.5 112 Z" fill="#D4AF37" />
+                    </svg>
+                    <div class="w-20 h-20 rounded-full ha-monogram flex flex-col items-center justify-center">
+                        <span class="font-amiri ha-letters text-2xl font-bold tracking-widest leading-none" dir="ltr">HA</span>
+                        <span class="font-amiri text-goldLight/80 text-[11px] tracking-widest mt-1" dir="ltr">18 . 12</span>
+                    </div>
+                </div>
+
+                <h1 class="font-amiri text-3xl sm:text-4xl font-bold text-ivory mb-3 tracking-wide">
+                    أرشيف <span class="text-goldLight">18 ديسمبر</span>
+                </h1>
+
+                <div class="w-16 h-[1px] gold-hairline mx-auto mb-4"></div>
+
+                <p class="text-slateMuted text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-9 font-light">
+                    ملف مشفّر صُمّم بعناية لشخص يستحق شيئاً مختلفاً.
+                </p>
+
+                <button onclick="beginExperience()" class="btn-gold w-full sm:w-auto sm:min-w-[240px] py-4 px-8 rounded-2xl font-bold text-base inline-flex items-center justify-center gap-3">
+                    <span>ابدئي فك التشفير</span>
+                    <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </button>
+            </section>
+
+            <!-- ==========================================
+                 STAGE 1: ضبط التردد (Frequency Slider Tuner)
+                 ========================================== -->
+            <section id="screen-stage-1" class="screen">
+                <div class="text-center mb-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-goldLight text-xs font-medium tracking-wide mb-3">
+                        المرحلة الأولى — ضبط التردد
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-bold text-ivory mb-2">
+                        اسحبي المؤشر لتثبيت التردد على تاريخكِ المميز (18.12).
+                    </h2>
+                </div>
+
+                <!-- Analog Display & Live SVG Waveform -->
+                <div class="bg-obsidian/85 border border-gold/25 rounded-2xl p-5 mb-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between text-[11px] text-slateMuted mb-3" dir="ltr">
+                        <span>CH // ARCHIVE</span>
+                        <span id="freq-status" class="text-slateMuted transition-colors">SIGNAL UNSTABLE</span>
+                    </div>
+
+                    <!-- Animated SVG Waveform -->
+                    <div class="w-full h-24 rounded-xl bg-black/40 border border-gold/15 flex items-center justify-center overflow-hidden mb-4">
+                        <svg id="wave-svg" class="w-full h-full" viewBox="0 0 400 100" preserveAspectRatio="none">
+                            <line x1="0" y1="50" x2="400" y2="50" stroke="rgba(212,175,55,0.12)" stroke-width="1" stroke-dasharray="4 4" />
+                            <path id="wave-path" d="" fill="none" stroke="#8C919B" stroke-width="2.2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+
+                    <!-- Live Numeric Readout -->
+                    <div class="text-center mb-4">
+                        <div class="inline-flex items-baseline gap-1.5 font-mono" dir="ltr">
+                            <span id="freq-readout" class="text-4xl sm:text-5xl font-bold text-goldLight tracking-wider">10.0</span>
+                            <span class="text-xs text-slateMuted">MHz</span>
+                        </div>
+                    </div>
+
+                    <!-- Range Slider -->
+                    <div class="px-1">
+                        <input id="freq-slider" type="range" min="1.0" max="30.0" step="0.1" value="10.0" class="freq-slider" aria-label="مؤشر التردد">
+                        <div class="flex justify-between text-[11px] text-slateMuted mt-2 font-mono" dir="ltr">
+                            <span>1.0</span>
+                            <span class="text-gold/60">•</span>
+                            <span>30.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lock Signal Action -->
+                <button id="lock-freq-btn" onclick="verifyFrequency()" class="btn-gold w-full py-3.5 px-6 rounded-2xl font-bold text-base">
+                    تثبيت الإشارة
+                </button>
+                <p id="stage1-msg" class="text-center text-xs sm:text-sm text-goldLight/80 mt-3 min-h-[20px]"></p>
+            </section>
+
+            <!-- ==========================================
+                 STAGE 2: مصفوفة البصمة (3x3 Memory Grid)
+                 ========================================== -->
+            <section id="screen-stage-2" class="screen">
+                <div class="text-center mb-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-goldLight text-xs font-medium tracking-wide mb-3">
+                        المرحلة الثانية — مصفوفة البصمة
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-bold text-ivory leading-snug">
+                        راقبي وميض الخزنة.. وأعيدي الضغط على المربعات بنفس الترتيب.
+                    </h2>
+                </div>
+
+                <!-- 3x3 Interactive Grid -->
+                <div id="matrix-grid" class="grid grid-cols-3 gap-3 max-w-[280px] sm:max-w-[300px] mx-auto mb-6">
+                    <button class="matrix-cell aspect-square rounded-2xl" data-idx="0" onclick="tapCell(0)"></button>
+                    <button class="matrix-cell aspect-square rounded-2xl" data-idx="1" onclick="tapCell(1)"></button>
+                    <button class="matrix-cell aspect-square rounded-2xl" data-idx="2" onclick="tapCell(2)"></button>
+                    <button class="matrix-cell aspect-square rounded-2xl" data-idx="3" onclick="tapCell(3)"></button>
+                    <button class="matrix-cell aspect-square rounded-2xl" data-idx="4" onclick="tapCell(4)"></button>
+                    <button class="matrix-cell aspect-square rounded-2xl" data-idx="5" onclick="tapCell(5)"></button>
+                    <button class="matrix-cell aspect-square rounded-2xl" data-idx="6" onclick="tapCell(6)"></button>
+                    <button class="matrix-cell aspect-square rounded-2xl" data-idx="7" onclick="tapCell(7)"></button>
+                    <button class="matrix-cell aspect-square rounded-2xl" data-idx="8" onclick="tapCell(8)"></button>
+                </div>
+
+                <div class="flex flex-col items-center gap-3">
+                    <button id="play-pattern-btn" onclick="playPattern()" class="btn-ghost-gold py-3 px-8 rounded-xl font-bold text-sm inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+                        </svg>
+                        <span>اعرض النمط</span>
+                    </button>
+                    <p id="stage2-msg" class="text-center text-xs sm:text-sm text-goldLight/85 min-h-[20px]"></p>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 STAGE 3: ترتيب الشظايا (Tile Word Unscramble: دكتورة حسناء)
+                 ========================================== -->
+            <section id="screen-stage-3" class="screen">
+                <div class="text-center mb-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-goldLight text-xs font-medium tracking-wide mb-3">
+                        المرحلة الثالثة — ترتيب الشظايا
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-bold text-ivory leading-snug">
+                        اضغطي على الحروف بالترتيب الصحيح لتكتمل العبارة المفتاحية للخزنة.
+                    </h2>
+                </div>
+
+                <!-- Two Clean Grouped Answer Rows: دكتورة (6) + حسناء (5) -->
+                <div id="answer-slots" class="space-y-3 mb-7">
+                    <!-- Row 1: دكتورة (6 slots) -->
+                    <div class="flex items-center justify-center gap-1.5 sm:gap-2">
+                        <button class="answer-slot w-11 h-12 sm:w-12 sm:h-13 rounded-xl text-lg sm:text-xl font-bold" data-slot="0" onclick="returnTile(0)"></button>
+                        <button class="answer-slot w-11 h-12 sm:w-12 sm:h-13 rounded-xl text-lg sm:text-xl font-bold" data-slot="1" onclick="returnTile(1)"></button>
+                        <button class="answer-slot w-11 h-12 sm:w-12 sm:h-13 rounded-xl text-lg sm:text-xl font-bold" data-slot="2" onclick="returnTile(2)"></button>
+                        <button class="answer-slot w-11 h-12 sm:w-12 sm:h-13 rounded-xl text-lg sm:text-xl font-bold" data-slot="3" onclick="returnTile(3)"></button>
+                        <button class="answer-slot w-11 h-12 sm:w-12 sm:h-13 rounded-xl text-lg sm:text-xl font-bold" data-slot="4" onclick="returnTile(4)"></button>
+                        <button class="answer-slot w-11 h-12 sm:w-12 sm:h-13 rounded-xl text-lg sm:text-xl font-bold" data-slot="5" onclick="returnTile(5)"></button>
+                    </div>
+                    <!-- Row 2: حسناء (5 slots) -->
+                    <div class="flex items-center justify-center gap-1.5 sm:gap-2">
+                        <button class="answer-slot w-11 h-12 sm:w-12 sm:h-13 rounded-xl text-lg sm:text-xl font-bold" data-slot="6" onclick="returnTile(6)"></button>
+                        <button class="answer-slot w-11 h-12 sm:w-12 sm:h-13 rounded-xl text-lg sm:text-xl font-bold" data-slot="7" onclick="returnTile(7)"></button>
+                        <button class="answer-slot w-11 h-12 sm:w-12 sm:h-13 rounded-xl text-lg sm:text-xl font-bold" data-slot="8" onclick="returnTile(8)"></button>
+                        <button class="answer-slot w-11 h-12 sm:w-12 sm:h-13 rounded-xl text-lg sm:text-xl font-bold" data-slot="9" onclick="returnTile(9)"></button>
+                        <button class="answer-slot w-11 h-12 sm:w-12 sm:h-13 rounded-xl text-lg sm:text-xl font-bold" data-slot="10" onclick="returnTile(10)"></button>
+                    </div>
+                </div>
+
+                <!-- Scrambled Tile Pool (11 letters: د ك ت و ر ة + ح س ن ا ء) -->
+                <div id="tile-pool" class="grid grid-cols-6 gap-2 max-w-md mx-auto mb-6">
+                    <button class="letter-tile py-2.5 sm:py-3 rounded-xl text-lg sm:text-xl font-bold" data-char="س" onclick="pickTile(this)">س</button>
+                    <button class="letter-tile py-2.5 sm:py-3 rounded-xl text-lg sm:text-xl font-bold" data-char="ت" onclick="pickTile(this)">ت</button>
+                    <button class="letter-tile py-2.5 sm:py-3 rounded-xl text-lg sm:text-xl font-bold" data-char="ء" onclick="pickTile(this)">ء</button>
+                    <button class="letter-tile py-2.5 sm:py-3 rounded-xl text-lg sm:text-xl font-bold" data-char="ر" onclick="pickTile(this)">ر</button>
+                    <button class="letter-tile py-2.5 sm:py-3 rounded-xl text-lg sm:text-xl font-bold" data-char="ح" onclick="pickTile(this)">ح</button>
+                    <button class="letter-tile py-2.5 sm:py-3 rounded-xl text-lg sm:text-xl font-bold" data-char="د" onclick="pickTile(this)">د</button>
+                    <button class="letter-tile py-2.5 sm:py-3 rounded-xl text-lg sm:text-xl font-bold" data-char="ة" onclick="pickTile(this)">ة</button>
+                    <button class="letter-tile py-2.5 sm:py-3 rounded-xl text-lg sm:text-xl font-bold" data-char="ا" onclick="pickTile(this)">ا</button>
+                    <button class="letter-tile py-2.5 sm:py-3 rounded-xl text-lg sm:text-xl font-bold" data-char="و" onclick="pickTile(this)">و</button>
+                    <button class="letter-tile py-2.5 sm:py-3 rounded-xl text-lg sm:text-xl font-bold" data-char="ن" onclick="pickTile(this)">ن</button>
+                    <button class="letter-tile py-2.5 sm:py-3 rounded-xl text-lg sm:text-xl font-bold" data-char="ك" onclick="pickTile(this)">ك</button>
+                </div>
+
+                <div class="flex flex-col items-center gap-3">
+                    <button onclick="clearTiles()" class="btn-ghost-gold py-2 px-6 rounded-xl text-xs font-bold">
+                        مسح
+                    </button>
+                    <p id="stage3-msg" class="text-center text-xs sm:text-sm text-goldLight/85 min-h-[20px]"></p>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 FINAL REVEAL VAULT
+                 ========================================== -->
+            <section id="screen-final" class="screen">
+                <!-- Header -->
+                <div class="text-center mb-6">
+                    <!-- Warm Brown HA Monogram Centerpiece -->
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full ha-monogram flex items-center justify-center">
+                        <span class="font-amiri ha-letters text-2xl font-bold tracking-widest" dir="ltr">HA</span>
+                    </div>
+                    <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gold/10 border border-gold/35 text-goldLight text-xs font-medium mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                        <span>18 ديسمبر</span>
+                    </span>
+                    <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-ivory leading-snug mb-2">
+                        كل عام وأنتِ بألف خير
+                        <span class="block text-goldLight mt-1">يا دكتورة</span>
+                    </h2>
+                    <div class="w-20 h-[1px] gold-hairline mx-auto mt-3"></div>
+                </div>
+
+                <!-- Warm, Refined Birthday Message -->
+                <div class="bg-obsidian/70 border border-gold/22 rounded-2xl p-5 sm:p-6 mb-7 text-ivory/95 text-sm sm:text-base leading-loose text-right relative">
+                    <div class="absolute top-4 bottom-4 right-0 w-[2px] bg-gradient-to-b from-transparent via-gold to-transparent"></div>
+                    يوم ميلاد سعيد يا حسناء. في وسط ضغط دراسة طب الأسنان وليالي الامتحانات الطويلة، أتمنى تكون سنتكِ الجديدة أخف وأهدأ بكثير؛ مليانة توفيق يسهّل عليكِ كل خطوة، وراحة بال تعوّضكِ عن كل تعب. الله يكتبلكِ أيام حلوة، ونجاح يشبه إصراركِ، وطمأنينة ما تفارق قلبكِ. كل عام وأنتِ بألف خير.
+                </div>
+
+                <!-- 4 Interactive 3D Flip Cards (2x2 Grid) -->
+                <p class="text-xs text-slateMuted text-center mb-3">اضغطي على كل بطاقة لقلبها</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
+                    <!-- Card 1 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <svg class="w-6 h-6 text-gold mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                                </svg>
+                                <span class="text-sm font-bold text-goldLight">للضغط والامتحانات</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-xs sm:text-sm text-ivory leading-relaxed">
+                                    حتعدي هالأيام متل غيرها، وبتضلك أقوى من أي امتحان صعب.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <svg class="w-6 h-6 text-gold mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                                </svg>
+                                <span class="text-sm font-bold text-goldLight">لدعوة السنة الجديدة</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-xs sm:text-sm text-ivory leading-relaxed">
+                                    سنة خفيفة على قلبك، مليانة راحة بال وتوفيق يغنيكِ عن أي قلق.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <svg class="w-6 h-6 text-gold mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                                </svg>
+                                <span class="text-sm font-bold text-goldLight">لفنجان القهوة</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-xs sm:text-sm text-ivory leading-relaxed">
+                                    لو القهوة بتحكي، كان طلبت منك تهدي شوي وتستمتعي بيومك اليوم.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <svg class="w-6 h-6 text-gold mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                                </svg>
+                                <span class="text-sm font-bold text-goldLight">لتفاصيلكِ الصغيرة</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="text-xs sm:text-sm text-ivory leading-relaxed">
+                                    بعض الأشخاص بيتركوا أثر حلو بدون ما ينتبهوا.. وأنتِ منهم.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Elevated Shadow Hint Box ("تلميح الظل") -->
+                <div class="bg-obsidian/90 border border-gold/40 rounded-2xl p-5 sm:p-6 mb-7 text-right relative shadow-[0_12px_36px_rgba(0,0,0,0.5)]">
+                    <div class="flex items-center gap-2 text-gold text-xs font-bold mb-3">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span>تلميح الظل</span>
+                    </div>
+                    <p class="font-amiri text-base sm:text-lg text-goldLight/95 leading-loose">
+                        «اللي رتّب لكِ هالملف ما بيدوّر على اسم.. هو مجرد عابر بيبني تفاصيل صغيرة في الظل، بيحب يخلّي حضوره خفيف بس أثره يعلّم، وبيفهم إنو بعض الناس بتستاهل ينعمل إلها إشي غير عادي.. حتى من بعيد. لو وصلتِ لهون، اعرفي إن التفاصيل اللي ما بتنحكى دايماً بتكون الأصدق.»
+                    </p>
+                </div>
+
+                <!-- Interactive Guess Box -->
+                <div class="bg-obsidian/70 border border-gold/22 rounded-2xl p-5 mb-5">
+                    <label for="guess-input" class="block text-xs sm:text-sm font-medium text-ivory text-center mb-3">
+                        تخمينك للهوية
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input id="guess-input" type="text" placeholder="اكتبي الاسم هنا..." autocomplete="off"
+                            class="flex-1 px-4 py-3 rounded-xl bg-black/50 border border-gold/25 text-ivory placeholder-slateMuted text-sm text-center focus:outline-none focus:border-gold transition-colors">
+                        <button onclick="checkGuess()" class="btn-gold py-3 px-7 rounded-xl font-bold text-sm whitespace-nowrap">
+                            تحقّق
+                        </button>
+                    </div>
+                    <p id="guess-response" class="hidden mt-3.5 text-xs sm:text-sm text-center rounded-xl p-3 leading-relaxed transition-all"></p>
+                </div>
+
+                <!-- Minimal Footer -->
+                <div class="flex items-center justify-between pt-3 border-t border-gold/15 text-xs text-slateMuted">
+                    <span dir="ltr">18 . 12</span>
+                    <button onclick="restartArchive()" class="text-goldLight hover:text-ivory transition-colors underline underline-offset-4">
+                        إعادة التجربة
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        /* ==========================================
+           SUBTLE WEB AUDIO API SOUND ENGINE
+           ========================================== */
+        let soundOn = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function tone(freq, dur, type = 'sine', vol = 0.045, delay = 0) {
+            if (!soundOn) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const t = audioCtx.currentTime + delay;
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, t);
+                g.gain.setValueAtTime(0.0008, t);
+                g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                osc.connect(g);
+                g.connect(audioCtx.destination);
+                osc.start(t);
+                osc.stop(t + dur + 0.02);
+            } catch (e) {}
+        }
+
+        const playClick = () => tone(620, 0.06, 'triangle', 0.035);
+        const playThud = () => {
+            tone(150, 0.14, 'sine', 0.06);
+            tone(110, 0.18, 'triangle', 0.035, 0.06);
+        };
+        const playChime = () => {
+            tone(523.25, 0.28, 'sine', 0.045, 0);
+            tone(659.25, 0.32, 'sine', 0.04, 0.09);
+            tone(783.99, 0.42, 'sine', 0.038, 0.18);
+        };
+
+        function toggleAudio() {
+            soundOn = !soundOn;
+            document.getElementById('icon-sound-on').classList.toggle('hidden', !soundOn);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', soundOn);
+            if (soundOn) playClick();
+        }
+
+        /* ==========================================
+           NAVIGATION & GOLDEN NODES
+           ========================================== */
+        function showScreen(id, stage = 0) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            setTimeout(() => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('active');
+            }, 80);
+
+            const header = document.getElementById('nodes-header');
+            const fill = document.getElementById('nodes-fill');
+
+            if (stage >= 1 && stage <= 3) {
+                header.classList.remove('hidden');
+                fill.style.width = stage === 1 ? '0%' : stage === 2 ? '45%' : '90%';
+
+                for (let i = 1; i <= 3; i++) {
+                    const node = document.getElementById(`node-${i}`);
+                    if (i < stage) {
+                        node.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border transition-all duration-300 bg-gold border-gold text-obsidian';
+                    } else if (i === stage) {
+                        node.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border transition-all duration-300 bg-obsidian border-gold text-goldLight shadow-[0_0_12px_rgba(212,175,55,0.35)]';
+                    } else {
+                        node.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border transition-all duration-300 bg-obsidian border-gold/25 text-slateMuted';
+                    }
+                }
+            } else {
+                header.classList.add('hidden');
+            }
+        }
+
+        function shakeElement(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('shake');
+            void el.offsetWidth;
+            el.classList.add('shake');
+        }
+
+        function beginExperience() {
+            initAudio();
+            playClick();
+            showScreen('screen-stage-1', 1);
+            startWaveform();
+        }
+
+        /* ==========================================
+           STAGE 1: FREQUENCY SLIDER TUNER (1.0 - 30.0)
+           Target: 18.0 (Accept 17.8 - 18.2)
+           ========================================== */
+        const freqSlider = document.getElementById('freq-slider');
+        const freqReadout = document.getElementById('freq-readout');
+        const freqStatus = document.getElementById('freq-status');
+        const wavePath = document.getElementById('wave-path');
+        let wavePhase = 0;
+        let waveActive = false;
+        let lockTimer = null;
+        let stage1Done = false;
+
+        function isOnTarget(val) {
+            return val >= 17.8 && val <= 18.2;
+        }
+
+        freqSlider.addEventListener('input', () => {
+            if (stage1Done) return;
+            const val = parseFloat(freqSlider.value);
+            freqReadout.textContent = val.toFixed(1);
+            document.getElementById('stage1-msg').textContent = '';
+
+            if (isOnTarget(val)) {
+                freqStatus.textContent = 'LOCKING SIGNAL...';
+                freqStatus.className = 'text-goldLight font-medium transition-colors';
+                if (!lockTimer) {
+                    lockTimer = setTimeout(() => {
+                        unlockStage1();
+                    }, 600);
+                }
+            } else {
+                freqStatus.textContent = Math.abs(val - 18.0) < 2.5 ? 'VERY CLOSE' : 'SIGNAL UNSTABLE';
+                freqStatus.className = Math.abs(val - 18.0) < 2.5 ? 'text-gold/80 transition-colors' : 'text-slateMuted transition-colors';
+                if (lockTimer) {
+                    clearTimeout(lockTimer);
+                    lockTimer = null;
+                }
+            }
+        });
+
+        function verifyFrequency() {
+            if (stage1Done) return;
+            const val = parseFloat(freqSlider.value);
+            if (isOnTarget(val)) {
+                unlockStage1();
+            } else {
+                playThud();
+                document.getElementById('stage1-msg').textContent = 'الإشارة غير مستقرة بعد.. اقتربي من 18.0.';
+                shakeElement('freq-readout');
+            }
+        }
+
+        function unlockStage1() {
+            if (stage1Done) return;
+            stage1Done = true;
+            if (lockTimer) { clearTimeout(lockTimer); lockTimer = null; }
+            freqStatus.textContent = 'SIGNAL LOCKED';
+            freqStatus.className = 'text-goldLight font-bold';
+            playChime();
+            setTimeout(() => {
+                waveActive = false;
+                showScreen('screen-stage-2', 2);
+            }, 520);
+        }
+
+        function startWaveform() {
+            if (waveActive) return;
+            waveActive = true;
+            renderWave();
+        }
+
+        function renderWave() {
+            if (!waveActive) return;
+            const val = parseFloat(freqSlider.value);
+            const dist = Math.min(Math.abs(val - 18.0), 12);
+            const calmness = dist / 12; // 0 = perfectly tuned, 1 = noisy
+
+            const amp = 7 + calmness * 28;
+            const freq = 0.025 + calmness * 0.065;
+            wavePhase += 0.05 + calmness * 0.14;
+
+            let d = '';
+            for (let x = 0; x <= 400; x += 6) {
+                const noise = calmness * Math.sin(x * 0.21 + wavePhase * 2) * 8;
+                const y = 50 + Math.sin(x * freq + wavePhase) * amp + noise;
+                d += (x === 0 ? `M ${x} ${y.toFixed(1)}` : ` L ${x} ${y.toFixed(1)}`);
+            }
+
+            wavePath.setAttribute('d', d);
+            if (isOnTarget(val)) {
+                wavePath.setAttribute('stroke', '#F3E5AB');
+                wavePath.setAttribute('stroke-width', '2.8');
+            } else if (dist < 3) {
+                wavePath.setAttribute('stroke', '#D4AF37');
+                wavePath.setAttribute('stroke-width', '2.3');
+            } else {
+                wavePath.setAttribute('stroke', '#8C919B');
+                wavePath.setAttribute('stroke-width', '1.8');
+            }
+            requestAnimationFrame(renderWave);
+        }
+
+        /* ==========================================
+           STAGE 2: 3x3 MEMORY SEQUENCE GRID
+           ========================================== */
+        const sequencePattern = [0, 4, 8, 2]; // Elegant 4-step pattern
+        let userSequence = [];
+        let isPlayingPattern = false;
+        let stage2Done = false;
+
+        function setCellsDisabled(disabled) {
+            document.querySelectorAll('.matrix-cell').forEach(c => c.disabled = disabled);
+        }
+
+        function playPattern() {
+            if (isPlayingPattern || stage2Done) return;
+            isPlayingPattern = true;
+            userSequence = [];
+            document.getElementById('stage2-msg').textContent = 'ركّزي مع الوميض...';
+            setCellsDisabled(true);
+
+            sequencePattern.forEach((cellIdx, step) => {
+                setTimeout(() => {
+                    const cell = document.querySelector(`.matrix-cell[data-idx="${cellIdx}"]`);
+                    cell.classList.add('lit');
+                    tone(420 + step * 75, 0.24, 'sine', 0.04);
+                    setTimeout(() => cell.classList.remove('lit'), 380);
+                }, step * 560 + 200);
+            });
+
+            setTimeout(() => {
+                isPlayingPattern = false;
+                setCellsDisabled(false);
+                document.getElementById('stage2-msg').textContent = 'دوركِ الآن.. اضغطي بنفس الترتيب.';
+            }, sequencePattern.length * 560 + 320);
+        }
+
+        function tapCell(idx) {
+            if (isPlayingPattern || stage2Done) return;
+            const cell = document.querySelector(`.matrix-cell[data-idx="${idx}"]`);
+            cell.classList.add('lit');
+            playClick();
+            setTimeout(() => cell.classList.remove('lit'), 200);
+
+            userSequence.push(idx);
+            const pos = userSequence.length - 1;
+
+            if (userSequence[pos] !== sequencePattern[pos]) {
+                playThud();
+                document.getElementById('stage2-msg').textContent = 'ترتيب غير دقيق، حاولي مجدداً';
+                shakeElement('matrix-grid');
+                userSequence = [];
+                return;
+            }
+
+            if (userSequence.length === sequencePattern.length) {
+                stage2Done = true;
+                setCellsDisabled(true);
+                document.querySelectorAll('.matrix-cell').forEach(c => c.classList.add('unlocked'));
+                document.getElementById('stage2-msg').textContent = '';
+                playChime();
+                setTimeout(() => showScreen('screen-stage-3', 3), 650);
+            }
+        }
+
+        /* ==========================================
+           STAGE 3: TILE WORD UNSCRAMBLE ("دكتورة حسناء")
+           ========================================== */
+        const targetWord = 'دكتورةحسناء';
+        let chosenTiles = []; // Array of { char, btn }
+        let stage3Done = false;
+
+        function renderSlots() {
+            const slots = document.querySelectorAll('.answer-slot');
+            slots.forEach((slot, i) => {
+                if (chosenTiles[i]) {
+                    slot.textContent = chosenTiles[i].char;
+                    slot.classList.add('filled');
+                } else {
+                    slot.textContent = '';
+                    slot.classList.remove('filled');
+                }
+            });
+        }
+
+        function pickTile(btn) {
+            if (stage3Done || btn.disabled || chosenTiles.length >= targetWord.length) return;
+            playClick();
+            btn.disabled = true;
+            chosenTiles.push({ char: btn.dataset.char, btn });
+            document.getElementById('stage3-msg').textContent = '';
+            renderSlots();
+
+            if (chosenTiles.length === targetWord.length) {
+                const formed = chosenTiles.map(t => t.char).join('');
+                if (formed === targetWord) {
+                    stage3Done = true;
+                    playChime();
+                    setTimeout(() => {
+                        showScreen('screen-final', 4);
+                        launchGoldenBurst();
+                    }, 520);
+                } else {
+                    playThud();
+                    document.getElementById('stage3-msg').textContent = 'الترتيب غير صحيح.. اضغطي على أي حرف لإرجاعه.';
+                    shakeElement('answer-slots');
+                }
+            }
+        }
+
+        function returnTile(slotIndex) {
+            if (stage3Done || !chosenTiles[slotIndex]) return;
+            playClick();
+            const removed = chosenTiles.splice(slotIndex, 1)[0];
+            removed.btn.disabled = false;
+            document.getElementById('stage3-msg').textContent = '';
+            renderSlots();
+        }
+
+        function clearTiles() {
+            if (stage3Done) return;
+            playClick();
+            chosenTiles.forEach(t => t.btn.disabled = false);
+            chosenTiles = [];
+            document.getElementById('stage3-msg').textContent = '';
+            renderSlots();
+        }
+
+        /* ==========================================
+           FINAL SCREEN INTERACTIONS
+           ========================================== */
+        function flipCard(el) {
+            playClick();
+            el.classList.toggle('flipped');
+        }
+
+        function checkGuess() {
+            const input = document.getElementById('guess-input');
+            const res = document.getElementById('guess-response');
+            // Normalize spaces and tatweel only
+            const cleaned = input.value.replace(/\u0640/g, '').replace(/\s+/g, ' ').trim();
+
+            if (!cleaned) {
+                playThud();
+                res.className = 'mt-3.5 text-xs sm:text-sm text-goldLight text-center bg-gold/10 border border-gold/25 rounded-xl p-3 leading-relaxed';
+                res.textContent = 'اكتبي اسماً أولاً ثم اضغطي تحقّق.';
+                shakeElement('guess-input');
+                return;
+            }
+
+            if (cleaned === 'المهندس سيف') {
+                playChime();
+                launchGoldenBurst();
+                res.className = 'mt-3.5 text-xs sm:text-sm text-goldLight font-bold text-center bg-gold/15 border border-gold/50 rounded-xl p-3.5 leading-relaxed shadow-[0_0_20px_rgba(212,175,55,0.2)]';
+                res.textContent = 'أخيراً! جبتيها صح.. التحقيق انتهى رسمياً، وكل عام وأنتِ بألف خير يا دكتورة!';
+            } else {
+                playThud();
+                shakeElement('guess-input');
+                res.className = 'mt-3.5 text-xs sm:text-sm text-ivory/90 text-center bg-black/45 border border-warmBrown/45 rounded-xl p-3 leading-relaxed';
+                res.textContent = 'غلط! حاولي مرة تانية..';
+            }
+        }
+
+        function restartArchive() {
+            playClick();
+            stage1Done = false;
+            stage2Done = false;
+            stage3Done = false;
+            freqSlider.value = '10.0';
+            freqReadout.textContent = '10.0';
+            freqStatus.textContent = 'SIGNAL UNSTABLE';
+            freqStatus.className = 'text-slateMuted transition-colors';
+            document.getElementById('stage1-msg').textContent = '';
+
+            userSequence = [];
+            isPlayingPattern = false;
+            setCellsDisabled(false);
+            document.querySelectorAll('.matrix-cell').forEach(c => c.classList.remove('lit', 'unlocked'));
+            document.getElementById('stage2-msg').textContent = '';
+
+            chosenTiles.forEach(t => t.btn.disabled = false);
+            chosenTiles = [];
+            renderSlots();
+            document.getElementById('stage3-msg').textContent = '';
+
+            document.querySelectorAll('.flip-card').forEach(c => c.classList.remove('flipped'));
+            document.getElementById('guess-input').value = '';
+            const res = document.getElementById('guess-response');
+            res.className = 'hidden mt-3.5 text-xs sm:text-sm text-center rounded-xl p-3 leading-relaxed transition-all';
+            res.textContent = '';
+
+            waveActive = false;
+            showScreen('screen-entry', 0);
+        }
+
+        /* ==========================================
+           AMBIENT GOLD DUST & CONFETTI CANVASES
+           ========================================== */
+        const dustCanvas = document.getElementById('dust-canvas');
+        const dCtx = dustCanvas.getContext('2d');
+        let dustParticles = [];
+
+        function resizeDust() {
+            dustCanvas.width = window.innerWidth;
+            dustCanvas.height = window.innerHeight;
+            dustParticles = [];
+            const count = Math.min(48, Math.floor((dustCanvas.width * dustCanvas.height) / 28000));
+            for (let i = 0; i < count; i++) {
+                dustParticles.push({
+                    x: Math.random() * dustCanvas.width,
+                    y: Math.random() * dustCanvas.height,
+                    r: Math.random() * 1.8 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: -(Math.random() * 0.3 + 0.08),
+                    alpha: Math.random() * 0.45 + 0.12
+                });
+            }
+        }
+
+        function animateDust() {
+            dCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+            dustParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.y < -10) p.y = dustCanvas.height + 10;
+                if (p.x < -10) p.x = dustCanvas.width + 10;
+                if (p.x > dustCanvas.width + 10) p.x = -10;
+
+                dCtx.save();
+                dCtx.globalAlpha = p.alpha;
+                dCtx.fillStyle = '#D4AF37';
+                dCtx.beginPath();
+                dCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                dCtx.fill();
+                dCtx.restore();
+            });
+            requestAnimationFrame(animateDust);
+        }
+
+        const confCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confCanvas.getContext('2d');
+        let confParticles = [];
+        let confLoop = false;
+
+        function resizeConfetti() {
+            confCanvas.width = window.innerWidth;
+            confCanvas.height = window.innerHeight;
+        }
+
+        function launchGoldenBurst() {
+            const colors = ['#D4AF37', '#F3E5AB', '#B89026', '#EAE6DF', '#9C6B3B'];
+            for (let i = 0; i < 90; i++) {
+                confParticles.push({
+                    x: confCanvas.width * 0.5 + (Math.random() - 0.5) * 140,
+                    y: confCanvas.height * 0.35 + (Math.random() - 0.5) * 60,
+                    vx: (Math.random() - 0.5) * 9,
+                    vy: Math.random() * 5 + 1.5,
+                    w: Math.random() * 7 + 4,
+                    h: Math.random() * 4 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 10,
+                    alpha: 1
+                });
+            }
+            if (!confLoop) {
+                confLoop = true;
+                updateConfetti();
+            }
+        }
+
+        function updateConfetti() {
+            cCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+            let alive = 0;
+            confParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vRot;
+                if (p.y > confCanvas.height * 0.72) p.alpha -= 0.015;
+                if (p.alpha > 0 && p.y < confCanvas.height + 24) {
+                    alive++;
+                    cCtx.save();
+                    cCtx.translate(p.x, p.y);
+                    cCtx.rotate((p.rot * Math.PI) / 180);
+                    cCtx.globalAlpha = Math.max(0, p.alpha);
+                    cCtx.fillStyle = p.color;
+                    cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    cCtx.restore();
+                }
+            });
+            if (alive > 0) {
+                requestAnimationFrame(updateConfetti);
+            } else {
+                confLoop = false;
+                cCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            resizeDust();
+            resizeConfetti();
+        });
+
+        window.onload = function () {
+            resizeDust();
+            resizeConfetti();
+            animateDust();
+        };
+    </script>
+</body>
+</html>
